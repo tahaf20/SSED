@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Formular</title>
+  <script src="https://cdn.jsdelivr.net/npm/just-validate@4.3.0/dist/just-validate.production.min.js"></script>
+</head>
+<body>
+
+  <h2>Kontaktformular</h2>
+
+  <form id="meinFormular">
+    <label>Vorname:
+      <input type="text" name="vorname" required>
+    </label><br><br>
+
+    <label>Email:
+      <input type="email" name="email" required>
+    </label><br><br>
+
+    <label>Passwort:
+      <input type="password" name="passwort" required minlength="8">
+    </label><br><br>
+
+    <label>Geburtsdatum:
+      <input type="date" name="geburtsdatum" required>
+    </label><br><br>
+
+    <label>Geschlecht:
+      <select name="geschlecht" required>
+        <option value="">Bitte wählen</option>
+        <option value="m">Männlich</option>
+        <option value="w">Weiblich</option>
+      </select>
+    </label><br><br>
+
+    <label>AGB akzeptieren:
+      <input type="checkbox" name="agb" required>
+    </label><br><br>
+
+    <label>Profilbild:
+      <input type="file" name="profilbild" accept="image/*">
+    </label><br><br>
+
+    <button type="submit">Absenden</button>
+  </form>
+
+  <script>
+    const validate = new JustValidate('#meinFormular');
+
+    validate
+      .addField('[name="vorname"]', [
+        { rule: 'required', errorMessage: 'Bitte Vorname eingeben' }
+      ])
+      .addField('[name="email"]', [
+        { rule: 'required' },
+        { rule: 'email', errorMessage: 'Keine gültige E-Mail' }
+      ])
+      .addField('[name="passwort"]', [
+        { rule: 'required' },
+        { rule: 'minLength', value: 8, errorMessage: 'Mindestens 8 Zeichen' }
+      ])
+      .onSuccess(() => {
+        alert('Formular erfolgreich geprüft!');
+      });
+  </script>
+
+</body>
+</html>
